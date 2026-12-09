@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CareerPilot - Student Career Platform</title>
+<title>CareerPilot | Build Your Future</title>
 
 <style>
 * {
@@ -14,274 +14,555 @@
 }
 
 body {
-    background: #f3f2ff;
-    color: #202044;
+    background: #f7f6ff;
+    color: #29234b;
 }
 
 header {
-    background: linear-gradient(120deg,#243b91,#7545c9);
-    color: white;
-    padding: 22px;
-    text-align: center;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 7%;
+    background: white;
+    box-shadow: 0 3px 15px #30206010;
 }
 
-header h1 { font-size: 30px; }
-header p { margin-top: 7px; }
-
-nav {
-    background: #202b65;
-    padding: 15px;
-    text-align: center;
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #5835b5;
 }
 
 nav button {
-    background: transparent;
     border: none;
-    color: white;
-    margin: 5px 12px;
+    background: transparent;
+    color: #44366e;
+    margin-left: 15px;
+    font-size: 14px;
     cursor: pointer;
-    font-size: 15px;
 }
 
 .container {
-    max-width: 850px;
-    margin: 35px auto;
-    padding: 20px;
+    max-width: 1100px;
+    margin: auto;
+    padding: 25px 20px;
 }
 
-.card {
+.hidden {
+    display: none !important;
+}
+
+/* HOME PAGE */
+
+.hero {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 35px;
+    min-height: 480px;
+    padding: 35px 0;
+}
+
+.tag {
+    display: inline-block;
+    background: #e9e1ff;
+    color: #613cb7;
+    padding: 9px 15px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.hero h1 {
+    font-size: 48px;
+    line-height: 1.2;
+    margin-top: 20px;
+    color: #29234b;
+}
+
+.hero h1 span {
+    color: #7045ca;
+}
+
+.hero p {
+    color: #77718b;
+    line-height: 1.8;
+    margin: 20px 0;
+    font-size: 16px;
+}
+
+.primary {
+    background: linear-gradient(100deg,#5940c5,#9460e4);
+    color: white;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 9px;
+    font-size: 15px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.primary:hover {
+    opacity: 0.9;
+}
+
+.hero-art {
+    min-height: 330px;
+    border-radius: 30px;
+    background: linear-gradient(145deg,#6245c8,#a77be9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.circle {
+    position: absolute;
+    border-radius: 50%;
+    background: #ffffff20;
+}
+
+.circle.one {
+    width: 230px;
+    height: 230px;
+    top: -65px;
+    right: -45px;
+}
+
+.circle.two {
+    width: 170px;
+    height: 170px;
+    bottom: -60px;
+    left: -35px;
+}
+
+.art-card {
+    position: relative;
     background: white;
     padding: 30px;
-    border-radius: 16px;
-    box-shadow: 0 5px 22px #25206018;
-    margin-bottom: 22px;
+    width: 75%;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 15px 35px #26145b30;
 }
 
-h2 {
-    color: #4938a7;
-    margin-bottom: 18px;
+.art-icon {
+    font-size: 55px;
+}
+
+.art-card h2 {
+    color: #5835b5;
+    margin: 12px 0;
+}
+
+.art-card p {
+    color: #77718b;
+    font-size: 13px;
+    margin: 0;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 18px;
+    margin: 20px 0 40px;
+}
+
+.feature {
+    background: white;
+    padding: 23px;
+    border-radius: 15px;
+    box-shadow: 0 5px 18px #3020600c;
+}
+
+.feature h3 {
+    color: #593bb0;
+    margin: 12px 0;
+}
+
+.feature p {
+    color: #77718b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.feature-icon {
+    font-size: 30px;
+}
+
+/* LOGIN AND REGISTER */
+
+.form-card {
+    max-width: 440px;
+    margin: 45px auto;
+    background: white;
+    padding: 32px;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px #30206015;
+}
+
+.form-card h2 {
+    color: #5737b0;
+    margin-bottom: 10px;
+}
+
+.form-card .intro {
+    color: #817b91;
+    font-size: 14px;
+    margin-bottom: 22px;
+    line-height: 1.5;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin-top: 15px;
+    color: #44366e;
 }
 
 input, select {
     width: 100%;
     padding: 13px;
-    margin: 10px 0;
-    border: 1px solid #d6d2ee;
+    margin-top: 7px;
+    border: 1px solid #ddd8ef;
     border-radius: 8px;
-    font-size: 15px;
+    font-size: 14px;
+    background: #fff;
 }
 
-.primary {
+input:focus, select:focus {
+    outline: 2px solid #c9b7ff;
+    border-color: #7955cf;
+}
+
+.form-card .primary {
     width: 100%;
-    padding: 14px;
-    background: linear-gradient(100deg,#4355cf,#8749d0);
-    color: white;
-    border: none;
-    border-radius: 8px;
-    font-size: 16px;
-    cursor: pointer;
-    margin-top: 12px;
 }
 
-.secondary {
-    background: #eae7ff;
-    color: #4938a7;
-    border: none;
-    padding: 12px 20px;
-    border-radius: 8px;
-    cursor: pointer;
-}
-
-.hidden { display: none; }
-
-.hero {
+.switch {
+    margin-top: 20px;
     text-align: center;
-    padding: 35px 10px;
+    font-size: 14px;
+    color: #77718b;
 }
 
-.hero h2 { font-size: 32px; }
-
-.hero p {
-    margin: 15px 0;
-    color: #666;
-}
-
-.grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
-    gap: 18px;
-}
-
-.career {
-    background: white;
-    padding: 25px;
-    border-radius: 14px;
-    box-shadow: 0 4px 15px #00000010;
-}
-
-.career h3 {
-    color: #5541b5;
-    margin-bottom: 12px;
-}
-
-.career p {
-    color: #666;
-    line-height: 1.5;
-}
-
-footer {
-    background: #202b65;
-    color: white;
-    text-align: center;
-    padding: 20px;
-    margin-top: 40px;
+.link {
+    color: #6742c3;
+    border: none;
+    background: none;
+    font-weight: bold;
+    cursor: pointer;
+    margin-left: 4px;
 }
 
 .message {
-    color: #4938a7;
-    margin-top: 12px;
-    font-weight: bold;
+    margin-top: 15px;
+    font-size: 14px;
+    color: #5835b5;
+    line-height: 1.5;
 }
 
+/* CAREER SELECTION */
+
+.career-card {
+    max-width: 550px;
+    margin: 40px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px #30206015;
+}
+
+.career-card h2 {
+    color: #5835b5;
+    margin-bottom: 12px;
+}
+
+.career-card p {
+    color: #77718b;
+    line-height: 1.6;
+}
+
+.secondary {
+    background: #eee9ff;
+    color: #5835b5;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #817b91;
+    font-size: 13px;
+    margin-top: 25px;
+}
+
+/* MOBILE DESIGN */
+
+@media(max-width:700px) {
+    header {
+        padding: 18px;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    nav button {
+        margin-left: 7px;
+        font-size: 12px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding-top: 35px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .hero-art {
+        min-height: 260px;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+    }
+
+    .form-card {
+        margin: 25px auto;
+        padding: 24px;
+    }
+}
 </style>
 </head>
 
 <body>
 
 <header>
-    <h1>🚀 CareerPilot</h1>
-    <p>Your Future, Our Guidance</p>
-</header>
+    <div class="logo">🚀 CareerPilot</div>
 
-<nav>
-    <button onclick="showPage('home')">Home</button>
-    <button onclick="showPage('register')">Register</button>
-    <button onclick="showPage('login')">Login</button>
-</nav>
+    <nav>
+        <button onclick="showPage('home')">Home</button>
+        <button onclick="showPage('login')">Login</button>
+    </nav>
+</header>
 
 <div class="container">
 
 <!-- HOME PAGE -->
+
 <section id="home">
+
     <div class="hero">
-        <h2>Build Your Dream Career!</h2>
-        <p>Discover your skills, explore careers and prepare for your future.</p>
-        <button class="primary" onclick="showPage('register')">
-            Get Started
-        </button>
+
+        <div>
+            <span class="tag">YOUR CAREER JOURNEY STARTS HERE</span>
+
+            <h1>
+                Build Your Dream.<br>
+                <span>Shape Your Future.</span>
+            </h1>
+
+            <p>
+                Your Personal Career Development Platform for Students.
+                Discover your skills, explore career paths, learn new
+                technologies and prepare for your dream career.
+            </p>
+
+            <button class="primary" onclick="showPage('register')">
+                Get Started →
+            </button>
+        </div>
+
+        <div class="hero-art">
+            <div class="circle one"></div>
+            <div class="circle two"></div>
+
+            <div class="art-card">
+                <div class="art-icon">🎓</div>
+                <h2>Your Future Starts Today!</h2>
+                <p>Learn • Grow • Achieve</p>
+            </div>
+        </div>
+
     </div>
 
-    <div class="grid">
-        <div class="career">
-            <h3>💻 AI Developer</h3>
-            <p>Learn Python, AI and Machine Learning.</p>
+    <div class="features">
+
+        <div class="feature">
+            <div class="feature-icon">💡</div>
+            <h3>Explore Careers</h3>
+            <p>Discover career opportunities that match your interests.</p>
         </div>
 
-        <div class="career">
-            <h3>📊 Data Analyst</h3>
-            <p>Learn SQL, Excel, Python and Power BI.</p>
+        <div class="feature">
+            <div class="feature-icon">📚</div>
+            <h3>Learn New Skills</h3>
+            <p>Follow a learning roadmap and improve your knowledge.</p>
         </div>
 
-        <div class="career">
-            <h3>🌐 Web Developer</h3>
-            <p>Learn HTML, CSS, JavaScript and React.</p>
+        <div class="feature">
+            <div class="feature-icon">🤖</div>
+            <h3>AI Career Guidance</h3>
+            <p>Get guidance to prepare for your future career.</p>
         </div>
+
     </div>
+
 </section>
 
-<!-- REGISTER PAGE -->
+
+<!-- REGISTRATION PAGE -->
+
 <section id="register" class="hidden">
-    <div class="card">
-        <h2>📝 Student Registration</h2>
+
+    <div class="form-card">
+
+        <h2>Create Your Account 🎓</h2>
+
+        <p class="intro">
+            Join CareerPilot and start building your dream career.
+        </p>
 
         <form id="registerForm">
+
+            <label>Full Name</label>
             <input id="regName" type="text"
                 placeholder="Enter your full name" required>
 
+            <label>Email Address</label>
             <input id="regEmail" type="email"
-                placeholder="Enter your email" required>
+                placeholder="Enter your email address" required>
 
+            <label>Create Password</label>
             <input id="regPassword" type="password"
-                placeholder="Create a demo password (6+ characters)"
+                placeholder="Create a password (minimum 6 characters)"
                 minlength="6" required>
 
             <button class="primary" type="submit">
                 Create Account
             </button>
+
         </form>
 
         <p id="registerMessage" class="message"></p>
 
-        <p style="margin-top:18px">
-            Already registered?
-            <button class="secondary" onclick="showPage('login')">
+        <div class="switch">
+            Already have an account?
+            <button class="link" onclick="showPage('login')">
                 Login
             </button>
-        </p>
+        </div>
+
     </div>
+
 </section>
 
+
 <!-- LOGIN PAGE -->
+
 <section id="login" class="hidden">
-    <div class="card">
-        <h2>🔐 Student Login</h2>
+
+    <div class="form-card">
+
+        <h2>Welcome Back! 👋</h2>
+
+        <p class="intro">
+            Login to continue your career journey with CareerPilot.
+        </p>
 
         <form id="loginForm">
+
+            <label>Email Address</label>
             <input id="loginEmail" type="email"
                 placeholder="Enter your registered email" required>
 
+            <label>Password</label>
+            <input id="loginPassword" type="password"
+                placeholder="Enter your password" required>
+
             <button class="primary" type="submit">
-                Continue to Dashboard
+                Login to CareerPilot
             </button>
+
         </form>
 
         <p id="loginMessage" class="message"></p>
+
+        <div class="switch">
+            New student?
+            <button class="link" onclick="showPage('register')">
+                Create Account
+            </button>
+        </div>
+
     </div>
+
 </section>
 
-<!-- DASHBOARD -->
+
+<!-- CAREER SELECTION PAGE -->
+
 <section id="dashboard" class="hidden">
-    <div class="card">
-        <h2>🎓 Student Dashboard</h2>
 
-        <h3>Welcome, <span id="studentName">Student</span>!</h3>
+    <div class="career-card">
 
-        <p style="margin-top:15px">
-            Email: <span id="studentEmail"></span>
+        <h2>Welcome, <span id="studentName">Student</span>! 🎉</h2>
+
+        <p>
+            Your account is ready. Choose your dream career
+            to get your personalized learning roadmap.
         </p>
 
-        <h2 style="margin-top:30px">Choose Your Career</h2>
+        <label>Email Address</label>
+        <p id="studentEmail"></p>
+
+        <label>Select Your Career Goal</label>
 
         <select id="careerChoice">
-            <option value="">Select your career</option>
+            <option value="">Choose your career</option>
             <option>AI Developer</option>
             <option>Data Analyst</option>
             <option>Web Developer</option>
+            <option>Python Developer</option>
         </select>
 
         <button class="primary" onclick="saveCareer()">
-            Save Career Goal
+            Continue to My Dashboard →
         </button>
 
         <p id="careerMessage" class="message"></p>
 
-        <button class="secondary" onclick="logout()"
-            style="margin-top:25px">
+        <button class="secondary" onclick="logout()">
             Logout
         </button>
+
     </div>
+
 </section>
 
 </div>
 
 <footer>
-    <p>© 2026 CareerPilot | Your Future, Our Guidance</p>
+    © 2026 CareerPilot | Build Your Future With Confidence
 </footer>
+
 
 <script>
 
+// PAGE NAVIGATION
+
 function showPage(page) {
-    const pages = ['home','register','login','dashboard'];
+
+    const pages = ['home', 'register', 'login', 'dashboard'];
 
     pages.forEach(function(id) {
         document.getElementById(id).classList.add('hidden');
@@ -290,58 +571,87 @@ function showPage(page) {
     document.getElementById(page).classList.remove('hidden');
 }
 
+
+// STUDENT REGISTRATION
+
 document.getElementById('registerForm')
 .addEventListener('submit', function(event) {
 
     event.preventDefault();
 
     const name = document.getElementById('regName').value.trim();
-    const email = document.getElementById('regEmail').value.trim();
+    const email = document.getElementById('regEmail').value.trim().toLowerCase();
+    const password = document.getElementById('regPassword').value;
 
-    if (!name || !email) return;
+    if (!name || !email || !password) {
+        return;
+    }
 
     const student = {
         name: name,
-        email: email
+        email: email,
+        password: password
     };
 
-    localStorage.setItem('careerPilotStudent',
-        JSON.stringify(student));
+    localStorage.setItem(
+        'careerPilotStudent',
+        JSON.stringify(student)
+    );
 
     document.getElementById('registerMessage').textContent =
-        'Registration successful! Please login.';
+        'Account created successfully! Please login.';
 
     document.getElementById('registerForm').reset();
 
     setTimeout(function() {
+        document.getElementById('registerMessage').textContent = '';
         showPage('login');
-    }, 1000);
+    }, 1200);
+
 });
+
+
+// STUDENT LOGIN
 
 document.getElementById('loginForm')
 .addEventListener('submit', function(event) {
 
     event.preventDefault();
 
-    const email = document.getElementById('loginEmail').value.trim();
+    const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+    const password = document.getElementById('loginPassword').value;
+
     const student = JSON.parse(
         localStorage.getItem('careerPilotStudent') || 'null'
     );
 
-    if (!student || student.email !== email) {
+    if (!student || student.email !== email || student.password !== password) {
+
         document.getElementById('loginMessage').textContent =
-            'Student not found. Please register first.';
+            'Incorrect email or password. Please try again.';
+
         return;
     }
+
+    localStorage.setItem('studentName', student.name);
+    localStorage.setItem('email', student.email);
+    localStorage.setItem('loggedIn', 'true');
 
     document.getElementById('studentName').textContent = student.name;
     document.getElementById('studentEmail').textContent = student.email;
 
     document.getElementById('loginForm').reset();
+    document.getElementById('loginMessage').textContent = '';
+
     showPage('dashboard');
+
 });
 
+
+// SAVE CAREER GOAL
+
 function saveCareer() {
+
     const career = document.getElementById('careerChoice').value;
 
     if (!career) {
@@ -352,14 +662,19 @@ function saveCareer() {
 
     localStorage.setItem('careerPilotGoal', career);
 
-    document.getElementById('careerMessage').textContent =
-        'Your career goal saved: ' + career;
-
     window.location.href = 'dashboard.html';
+
 }
 
+
+// LOGOUT
+
 function logout() {
+
+    localStorage.removeItem('loggedIn');
+
     showPage('home');
+
 }
 
 </script>
