@@ -398,22 +398,28 @@ function updateStats(){
  document.getElementById("progressBar").style.width=pct+"%";
  document.getElementById("savedCount").textContent=read("cpSaved",[]).length;
 }
+
 function renderOverview(){
  const items=[
- ["🧠","Skill Assessment","Test your technical knowledge.","assessment"],
- ["🗺️","Learning Roadmap","Follow your personalized journey.","roadmap"],
- ["💻","Project Hub","Build projects for your career.","projects"],
- ["👥","People Finder","Explore other learners.","people"]
+  ["🧠","Skill Assessment","Test your technical knowledge.","assessment"],
+  ["🗺️","Learning Roadmap","Follow your personalized journey.","roadmap"],
+  ["💻","Project Hub","Build projects for your career.","projects"],
+  ["👥","People Finder","Explore other learners.","people"]
  ];
- document.getElementById("overviewRecommendations").innerHTML=items.map(x=>
- `<div class="card"><div class="icon">${x[0]}</div><h3>${x[1]}</h3><p>${x[2]}</p><button class="secondary" onclick="go('${x[3]}')">Explore →</button></div>`
- ).join("");
+
+ document.getElementById("overviewRecommendations").innerHTML=
+ items.map(x=>`
+  <div class="card">
+   <div class="icon">${x[0]}</div>
+   <h3>${x[1]}</h3>
+   <p>${x[2]}</p>
+   <button class="secondary" onclick="go('${x[3]}')">
+    Explore →
+   </button>
+  </div>
+ `).join("");
 }
-function renderSkillGap(){
- document.getElementById("skillGap").innerHTML=getData().skills.map(s=>
- `<span class="tag">${safeText(s)}</span>`
- ).join("");
-}
+
 
 function renderProjects(){
  document.getElementById("projectList").innerHTML=getData().projects.map((p,i)=>
@@ -451,140 +457,248 @@ function renderJobs(){
  </div>`
  ).join("");
 }
+
 function renderPeople(){
  const query=(document.getElementById("peopleSearch")?.value||"").toLowerCase();
+
  const filtered=learners.filter(p=>
- (p.name+" "+p.career+" "+p.skills.join(" ")).toLowerCase().includes(query)
+  (p.name+" "+p.career+" "+p.skills.join(" ")).toLowerCase().includes(query)
  );
- document.getElementById("peopleList").innerHTML=filtered.length?filtered.map(p=>
- `<div class="card">
- <div class="icon">👤</div>
- <h3>${safeText(p.name)}</h3>
- <p>${safeText(p.career)}</p>
- ${p.skills.map(s=>`<span class="tag">${safeText(s)}</span>`).join("")}
- </div>`
- ).join(""):'<p class="empty">No learners found.</p>';
+
+ document.getElementById("peopleList").innerHTML=filtered.length?
+ filtered.map(p=>`
+  <div class="card">
+   <div class="icon">👤</div>
+   <h3>${safeText(p.name)}</h3>
+   <p>${safeText(p.career)}</p>
+   ${p.skills.map(s=>`<span class="tag">${safeText(s)}</span>`).join("")}
+  </div>
+ `).join("")
+ :'<p>No learners found.</p>';
 }
+
+function searchPeople(){
+ renderPeople();
+}
+
 function searchPeople(){renderPeople();}
 
 function renderQuiz(){
- document.getElementById("quiz").innerHTML=quizQuestions.map((q,i)=>
- `<div class="item">
- <h3>${i+1}. ${q.q}</h3>
- ${q.o.map((option,j)=>
- `<label class="checkline">
- <input type="radio" name="question${i}" value="${j}">
- ${safeText(option)}
- </label>`).join("")}
- </div>`
- ).join("");
+ document.getElementById("quiz").innerHTML=
+ quizQuestions.map((q,i)=>`
+  <div class="item">
+   <h3>${i+1}. ${safeText(q.q)}</h3>
+   ${q.o.map((option,j)=>`
+    <label class="checkline">
+     <input type="radio" name="question${i}" value="${j}">
+     ${safeText(option)}
+    </label>
+   `).join("")}
+  </div>
+ `).join("");
 }
+
+
 function submitQuiz(){
- let score=0,answered=0;
+ let score=0;
+ let answered=0;
+
  quizQuestions.forEach((q,i)=>{
-  const selected=document.querySelector(`input[name="question${i}"]:checked`);
+  const selected=document.querySelector(
+   `input[name="question${i}"]:checked`
+  );
+
   if(selected){
    answered++;
-   if(Number(selected.value)===q.a)score++;
+   if(Number(selected.value)===q.a){
+    score++;
+   }
   }
  });
+
  if(answered!==quizQuestions.length){
-  document.getElementById("quizResult").textContent="Please answer all questions before submitting.";
+  document.getElementById("quizResult").textContent=
+   "Please answer all questions before submitting.";
   return;
  }
- const percent=Math.round(score/quizQuestions.length*100);
- document.getElementById("quizResult").innerHTML=
- `<div class="result"><strong>Your Score: ${score}/${quizQuestions.length} (${percent}%)</strong><br>
- ${percent>=80?"Excellent work! Keep learning.":percent>=60?"Good effort! Practise more.":"Keep practising. You can improve!"}</div>`;
+
+ const percent=Math.round(
+  score/quizQuestions.length*100
+ );
+
+ document.getElementById("quizResult").innerHTML=`
+  <div class="result">
+   <strong>Your Score: ${score}/${quizQuestions.length} (${percent}%)</strong>
+   <br>
+   ${percent>=80
+    ?"Excellent work! Keep learning."
+    :percent>=60
+    ?"Good effort! Practise more."
+    :"Keep practising. You can improve!"}
+  </div>
+ `;
+
  localStorage.setItem("cpQuizScore",String(percent));
 }
 
+
 function saveResource(name){
  const saved=read("cpSaved",[]);
+
  if(saved.includes(name)){
   alert("Already saved!");
   return;
  }
+
  saved.push(name);
  write("cpSaved",saved);
- renderSaved();
+
  updateStats();
+ renderSaved();
+
  alert("Resource saved successfully!");
 }
+
+
 function removeSaved(index){
  const saved=read("cpSaved",[]);
+
  saved.splice(index,1);
+
  write("cpSaved",saved);
+
  renderSaved();
  updateStats();
 }
+
 function renderSaved(){
  const saved=read("cpSaved",[]);
- document.getElementById("savedList").innerHTML=saved.length?saved.map((s,i)=>
- `<div class="item"><strong>⭐ ${safeText(s)}</strong><br><button class="secondary" onclick="removeSaved(${i})">Remove</button></div>`
- ).join(""):'<p class="empty">No saved resources yet. Save courses or projects to see them here.</p>';
+
+ document.getElementById("savedList").innerHTML=
+ saved.length?
+ saved.map((s,i)=>`
+  <div class="item">
+   <strong>${safeText(s)}</strong>
+   <br>
+   <button class="secondary" onclick="removeSaved(${i})">
+    Remove
+   </button>
+  </div>
+ `).join("")
+ :'<p>No saved resources yet. Save courses or projects to see them here.</p>';
 }
+
+
 
 function addTask(){
  const input=document.getElementById("taskInput");
  const task=input.value.trim();
  const day=document.getElementById("taskDay").value;
- if(!task){alert("Please enter a study task.");return;}
+
+ if(!task){
+  alert("Please enter a study task.");
+  return;
+ }
+
  const tasks=read("cpTasks",[]);
- tasks.push({task,day,done:false});
+
+ tasks.push({
+  task:task,
+  day:day,
+  done:false
+ });
+
  write("cpTasks",tasks);
+
  input.value="";
+
  renderTasks();
 }
+
+
 function toggleTask(i,checked){
  const tasks=read("cpTasks",[]);
+
+ if(!tasks[i]) return;
+
  tasks[i].done=checked;
+
  write("cpTasks",tasks);
+
  renderTasks();
 }
+
 function deleteTask(i){
  const tasks=read("cpTasks",[]);
+
  tasks.splice(i,1);
+
  write("cpTasks",tasks);
+
  renderTasks();
 }
+
+
 function renderTasks(){
  const tasks=read("cpTasks",[]);
- document.getElementById("taskList").innerHTML=tasks.length?tasks.map((t,i)=>
- `<div class="item">
- <label class="checkline">
- <input type="checkbox" ${t.done?"checked":""} onchange="toggleTask(${i},this.checked)">
- <strong>${safeText(t.task)}</strong>
- </label>
- <p>${safeText(t.day)}</p>
- <button class="secondary" onclick="deleteTask(${i})">Delete</button>
- </div>`
- ).join(""):'<p class="empty">No study tasks added yet.</p>';
+
+ document.getElementById("taskList").innerHTML=
+ tasks.length?
+ tasks.map((t,i)=>`
+  <div class="item">
+   <label class="checkline">
+    <input
+     type="checkbox"
+     ${t.done?"checked":""}
+     onchange="toggleTask(${i},this.checked)"
+    >
+    <strong>${safeText(t.task)}</strong>
+   </label>
+
+   <p>${safeText(t.day)}</p>
+
+   <button class="secondary" onclick="deleteTask(${i})">
+    Delete
+   </button>
+  </div>
+ `).join("")
+ :'<p>No study tasks added yet.</p>';
 }
 
 function askAI(){
  const question=document.getElementById("aiQuestion").value.trim().toLowerCase();
+
  const answer=document.getElementById("aiAnswer");
+
  if(!question){
   answer.textContent="Please type a question first.";
   return;
  }
+
  let message;
+
  if(question.includes("project")){
   message="Start with a beginner-friendly project related to "+career+". Build it step by step and upload it to GitHub.";
+
  }else if(question.includes("skill")||question.includes("learn")){
   message="For "+career+", start with: "+getData().skills.slice(0,5).join(", ")+". Practise each skill with small exercises.";
+
  }else if(question.includes("job")||question.includes("internship")){
   message="Build two or three practical projects, prepare your resume and search for "+career+" internships on LinkedIn and Internshala.";
+
  }else if(question.includes("python")){
-  message="Learn Python variables, data types, conditions, loops, functions, OOP, and then practise with NumPy and Pandas if relevant to your career.";
+  message="Learn Python variables, data types, conditions, loops, functions and OOP. Then practise with NumPy and Pandas if relevant to your career.";
+
  }else if(question.includes("roadmap")){
   message="Your learning roadmap: "+getData().roadmap.join(" → ")+". Open the Career Roadmap section to track each step.";
+
  }else{
   message="My suggestion: Focus on your "+career+" roadmap, practise regularly, build projects and improve your communication skills. Ask me about Python, projects, skills or jobs.";
  }
+
  answer.textContent=message;
 }
+
 
 function renderInitial(){
  render();
