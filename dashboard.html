@@ -160,14 +160,26 @@ header{padding:0 15px}
  <div class="card"><h3>🎯 Recommended Skills</h3><div id="skillGap"></div></div>
 </section>
 
+
 <section id="roadmap" class="page">
- <div class="section-heading"><h2>🗺️ Personalized Career Roadmap</h2></div>
+ <div class="section-heading">
+  <h2>🗺️ Advanced Career Roadmap</h2>
+ </div>
+
  <div class="card">
   <h3 id="roadmapTitle"></h3>
-  <p>Complete each milestone and track your progress.</p>
-  <div id="roadmapList"></div>
+  <p>Follow your personalized learning journey.</p>
+
+  <div class="progress">
+   <span id="roadmapProgressBar" style="width:0%"></span>
+  </div>
+
+  <strong id="roadmapProgressText">0% completed</strong>
  </div>
+
+ <div id="roadmapList"></div>
 </section>
+
 
 <section id="people" class="page">
  <div class="section-heading"><h2>👥 People Finder</h2></div>
@@ -255,34 +267,144 @@ const studentName=localStorage.getItem("studentName")||"Student";
 const studentEmail=localStorage.getItem("email")||"Not available";
 let career=localStorage.getItem("careerPilotGoal")||"AI Developer";
 
-const careerData={
- "AI Developer":{
- skills:["Python","Mathematics","NumPy","Pandas","Machine Learning","Deep Learning","Generative AI"],
- roadmap:["Python Programming Basics","Mathematics for AI","NumPy and Pandas","Machine Learning","Deep Learning","Generative AI","Build AI Projects"],
- projects:["AI Chatbot","Image Classification","Movie Recommendation System"],
- courses:[["Python Basics","https://www.w3schools.com/python/"],["NumPy and Pandas","https://www.w3schools.com/python/numpy/"],["Machine Learning","https://www.coursera.org/learn/machine-learning"],["Generative AI","https://www.cloudskillsboost.google/"]],
- jobs:["AI Intern","Machine Learning Intern","Junior AI Developer"]
+
+const careerData = {
+ "AI Developer": {
+  skills: ["Python","Mathematics","NumPy","Pandas","Machine Learning","Deep Learning","Generative AI"],
+  roadmap: [
+   "Python Programming Basics",
+   "Mathematics for AI",
+   "NumPy and Pandas",
+   "Machine Learning",
+   "Deep Learning",
+   "Generative AI",
+   "Build AI Projects"
+  ],
+  projects: ["AI Chatbot","Image Classification","Movie Recommendation System"],
+  courses: [
+   ["Python Basics","https://www.w3schools.com/python/"],
+   ["NumPy and Pandas","https://www.w3schools.com/python/numpy/"],
+   ["Machine Learning","https://www.coursera.org/learn/machine-learning"],
+   ["Generative AI","https://www.cloudskillsboost.google/"]
+  ],
+  jobs: ["AI Intern","Machine Learning Intern","Junior AI Developer"],
+  stages: [
+   {
+    title:"Python Fundamentals",
+    duration:"Weeks 1–3",
+    topics:["Variables and data types","Conditions and loops","Functions and OOP"],
+    exercise:"Create a Python calculator.",
+    project:"Build an Expense Tracker."
+   },
+   {
+    title:"Mathematics for AI",
+    duration:"Weeks 4–5",
+    topics:["Linear algebra","Probability","Statistics"],
+    exercise:"Solve basic statistical problems.",
+    project:"Create a Data Analysis Report."
+   },
+   {
+    title:"Data Science Tools",
+    duration:"Weeks 6–7",
+    topics:["NumPy","Pandas","Data visualization"],
+    exercise:"Clean and analyse a dataset.",
+    project:"Build a Student Performance Analysis."
+   },
+   {
+    title:"Machine Learning",
+    duration:"Weeks 8–11",
+    topics:["Supervised learning","Unsupervised learning","Model evaluation"],
+    exercise:"Train and test a simple model.",
+    project:"Build a Movie Recommendation System."
+   },
+   {
+    title:"Deep Learning",
+    duration:"Weeks 12–14",
+    topics:["Neural networks","TensorFlow or PyTorch","Model training"],
+    exercise:"Train a basic neural network.",
+    project:"Build an Image Classification Model."
+   },
+   {
+    title:"Generative AI",
+    duration:"Weeks 15–17",
+    topics:["LLM fundamentals","Prompt engineering","AI application development"],
+    exercise:"Experiment with an AI API.",
+    project:"Build an AI Chatbot."
+   },
+   {
+    title:"Portfolio and Career Preparation",
+    duration:"Weeks 18–20",
+    topics:["GitHub portfolio","Resume preparation","Interview practice"],
+    exercise:"Explain your projects.",
+    project:"Publish your final AI project."
+   }
+  ]
  },
- "Data Analyst":{
- skills:["Excel","SQL","Python","Statistics","NumPy","Pandas","Power BI"],
- roadmap:["Excel Fundamentals","SQL and Database","Python Programming","Statistics","NumPy and Pandas","Power BI Visualization","Real-World Data Projects"],
- projects:["Sales Data Analysis","Student Performance Dashboard","Customer Insights Analysis"],
- courses:[["Excel Learning","https://support.microsoft.com/excel"],["SQL Fundamentals","https://www.w3schools.com/sql/"],["Python for Data Analysis","https://www.kaggle.com/learn/python"],["Power BI","https://learn.microsoft.com/en-us/training/powerplatform/power-bi/"]],
- jobs:["Data Analyst Intern","Junior Data Analyst","Business Analyst"]
+
+ "Data Analyst": {
+  skills:["Excel","SQL","Python","Statistics","NumPy","Pandas","Power BI"],
+  roadmap:["Excel Fundamentals","SQL and Database","Python Programming","Statistics","NumPy and Pandas","Power BI Visualization","Real-World Data Projects"],
+  projects:["Sales Data Analysis","Student Performance Dashboard","Customer Insights Analysis"],
+  courses:[
+   ["Excel Learning","https://support.microsoft.com/excel"],
+   ["SQL Fundamentals","https://www.w3schools.com/sql/"],
+   ["Python for Data Analysis","https://www.kaggle.com/learn/python"],
+   ["Power BI","https://learn.microsoft.com/en-us/training/powerplatform/power-bi/"]
+  ],
+  jobs:["Data Analyst Intern","Junior Data Analyst","Business Analyst"],
+  stages:[
+   {title:"Excel Fundamentals",duration:"Weeks 1–2",topics:["Formulas","Sorting and filtering","Pivot tables"],exercise:"Analyse a spreadsheet.",project:"Build a Monthly Expense Report."},
+   {title:"SQL and Databases",duration:"Weeks 3–5",topics:["SELECT queries","JOIN operations","Database design"],exercise:"Write SQL queries.",project:"Create a Student Database."},
+   {title:"Python Programming",duration:"Weeks 6–7",topics:["Python basics","Functions","Data structures"],exercise:"Solve data problems.",project:"Build a Data Cleaning Script."},
+   {title:"Statistics",duration:"Weeks 8–9",topics:["Mean and median","Probability","Correlation"],exercise:"Interpret statistical data.",project:"Create a Statistical Report."},
+   {title:"Data Analysis",duration:"Weeks 10–12",topics:["NumPy","Pandas","Data visualization"],exercise:"Analyse a real dataset.",project:"Build a Sales Analysis."},
+   {title:"Power BI",duration:"Weeks 13–15",topics:["Data modelling","Charts","Interactive dashboards"],exercise:"Create dashboard visuals.",project:"Build a Business Dashboard."},
+   {title:"Portfolio Preparation",duration:"Weeks 16–18",topics:["Portfolio","Resume","Interview practice"],exercise:"Present your findings.",project:"Publish a complete Analytics Portfolio."}
+  ]
  },
- "Web Developer":{
- skills:["HTML","CSS","JavaScript","Responsive Design","Git","React","APIs"],
- roadmap:["HTML Fundamentals","CSS and Responsive Design","JavaScript","Git and GitHub","React","APIs","Build Web Projects"],
- projects:["Portfolio Website","E-Commerce Website","Student Management Website"],
- courses:[["HTML and CSS","https://www.w3schools.com/html/"],["JavaScript","https://www.w3schools.com/js/"],["React","https://react.dev/learn"],["Git and GitHub","https://docs.github.com/en/get-started"]],
- jobs:["Frontend Developer Intern","Web Developer","Junior React Developer"]
+
+ "Web Developer": {
+  skills:["HTML","CSS","JavaScript","Responsive Design","Git","React","APIs"],
+  roadmap:["HTML Fundamentals","CSS and Responsive Design","JavaScript","Git and GitHub","React","APIs","Build Web Projects"],
+  projects:["Portfolio Website","E-Commerce Website","Student Management Website"],
+  courses:[
+   ["HTML and CSS","https://www.w3schools.com/html/"],
+   ["JavaScript","https://www.w3schools.com/js/"],
+   ["React","https://react.dev/learn"],
+   ["Git and GitHub","https://docs.github.com/en/get-started"]
+  ],
+  jobs:["Frontend Developer Intern","Web Developer","Junior React Developer"],
+  stages:[
+   {title:"HTML Fundamentals",duration:"Weeks 1–2",topics:["HTML structure","Semantic elements","Forms"],exercise:"Create a registration form.",project:"Build a Personal Profile Page."},
+   {title:"CSS and Responsive Design",duration:"Weeks 3–5",topics:["Selectors","Flexbox and Grid","Media queries"],exercise:"Create responsive layouts.",project:"Build a Responsive Portfolio."},
+   {title:"JavaScript",duration:"Weeks 6–9",topics:["Variables and functions","DOM manipulation","Events and arrays"],exercise:"Create interactive web features.",project:"Build a To-Do Application."},
+   {title:"Git and GitHub",duration:"Week 10",topics:["Git basics","Commits","GitHub repositories"],exercise:"Upload your code.",project:"Publish your portfolio repository."},
+   {title:"React",duration:"Weeks 11–14",topics:["Components","Props and state","Hooks"],exercise:"Create reusable components.",project:"Build a React Dashboard."},
+   {title:"APIs and Integration",duration:"Weeks 15–16",topics:["HTTP requests","Fetch API","JSON"],exercise:"Fetch external data.",project:"Build a Weather Application."},
+   {title:"Portfolio and Placement",duration:"Weeks 17–20",topics:["Deployment","Resume","Interview practice"],exercise:"Present your projects.",project:"Build and publish a complete website."}
+  ]
  },
- "Python Developer":{
- skills:["Python","OOP","Data Structures","SQL","Django","APIs","Git"],
- roadmap:["Python Basics","Object-Oriented Programming","Data Structures","SQL","Django","REST APIs","Build Python Projects"],
- projects:["Expense Tracker","Weather Application","Student Management System"],
- courses:[["Python Basics","https://www.w3schools.com/python/"],["Python OOP","https://docs.python.org/3/tutorial/classes.html"],["SQL","https://www.w3schools.com/sql/"],["Django","https://docs.djangoproject.com/en/stable/"]],
- jobs:["Python Developer Intern","Junior Python Developer","Backend Developer"]
+
+ "Python Developer": {
+  skills:["Python","OOP","Data Structures","SQL","Django","APIs","Git"],
+  roadmap:["Python Basics","Object-Oriented Programming","Data Structures","SQL","Django","REST APIs","Build Python Projects"],
+  projects:["Expense Tracker","Weather Application","Student Management System"],
+  courses:[
+   ["Python Basics","https://www.w3schools.com/python/"],
+   ["Python OOP","https://docs.python.org/3/tutorial/classes.html"],
+   ["SQL","https://www.w3schools.com/sql/"],
+   ["Django","https://docs.djangoproject.com/en/stable/"]
+  ],
+  jobs:["Python Developer Intern","Junior Python Developer","Backend Developer"],
+  stages:[
+   {title:"Python Basics",duration:"Weeks 1–3",topics:["Variables and data types","Conditions and loops","Functions"],exercise:"Solve beginner Python problems.",project:"Build a Calculator."},
+   {title:"Object-Oriented Programming",duration:"Weeks 4–5",topics:["Classes and objects","Inheritance","Encapsulation"],exercise:"Create reusable classes.",project:"Build a Library Management System."},
+   {title:"Data Structures",duration:"Weeks 6–7",topics:["Lists and tuples","Dictionaries and sets","Algorithms"],exercise:"Solve coding challenges.",project:"Build a Contact Management System."},
+   {title:"SQL and Databases",duration:"Weeks 8–9",topics:["SQL queries","Database relationships","CRUD operations"],exercise:"Practise database operations.",project:"Build a Student Database."},
+   {title:"Django Development",duration:"Weeks 10–13",topics:["Django setup","Models and views","Templates"],exercise:"Create a basic web application.",project:"Build a Student Management Website."},
+   {title:"REST APIs",duration:"Weeks 14–16",topics:["HTTP methods","API endpoints","JSON responses"],exercise:"Create API endpoints.",project:"Build a REST API."},
+   {title:"Portfolio and Placement",duration:"Weeks 17–20",topics:["Git and GitHub","Deployment","Resume and interviews"],exercise:"Document your code.",project:"Publish a Complete Python Project."}
+  ]
  }
 };
 
@@ -366,22 +488,73 @@ function render(){
  renderTasks();
  updateStats();
 }
-
 function renderRoadmap(){
- const d=getData();
- const done=read("cpDone",[]);
- document.getElementById("roadmapList").innerHTML=d.roadmap.map((step,i)=>{
-  const key=career+"-"+i;
-  const checked=done.includes(key);
-  return `<div class="item">
-   <label class="checkline">
-    <input type="checkbox" ${checked?"checked":""} onchange="toggleStep(${i},this.checked)">
-    <strong>Step ${i+1}: ${safeText(step)}</strong>
-   </label>
-   <p>${checked?"Completed successfully!":"Learn and practice this topic before moving to the next step."}</p>
-  </div>`;
+ const d = getData();
+ const done = read("cpDone", []);
+
+ const levels = [
+{name:"Beginner Level", icon:"🌱", desc:"Build your fundamentals.", duration:"2–3 Weeks"},  {name:"Intermediate Level", icon:"⚡", desc:"Develop practical skills."},
+{name:"Intermediate Level", icon:"⚡", desc:"Develop practical skills.", duration:"3–4 Weeks"},
+{name:"Advanced Level", icon:"🚀", desc:"Learn advanced concepts.", duration:"4–5 Weeks"},
+{name:"Project Level", icon:"💻", desc:"Build real-world projects.", duration:"2–3 Weeks"}
+ const roadmap = d.roadmap;
+
+ document.getElementById("roadmapList").innerHTML =
+ levels.map((level, index) => {
+  const start = Math.floor(index * roadmap.length / 4);
+  const end = Math.floor((index + 1) * roadmap.length / 4);
+  const steps = roadmap.slice(start, end);
+  const completed = steps.filter((step, i) =>
+ done.includes(career + "-" + (start + i))
+).length;
+
+const percentage = steps.length
+ ? Math.round(completed / steps.length * 100)
+ : 0;
+
+  return `
+   <div class="card">
+<h3>${level.icon} ${level.name}</h3>
+<p>⏳ Duration: ${level.duration}</p>
+<p>🎯 Focus: Learn, practise and complete the activities in this level.</p>
+
+<div class="result">
+ <strong>💡 Practical Challenge</strong>
+ <p>${level.name === "Beginner Level"
+ ? "Complete basic exercises related to your career skills."
+ : level.name === "Intermediate Level"
+ ? "Build a small application using your learned skills."
+ : level.name === "Advanced Level"
+ ? "Develop an advanced application using multiple technologies."
+ : "Build and publish a complete real-world portfolio project."}
+ </p>
+</div>
+<p>✅ Progress: ${completed}/${steps.length} steps (${percentage}%)</p>
+
+<div class="progress">
+ <span style="width:${percentage}%"></span>
+</div>
+    ${steps.map((step, i) => {
+     const stepIndex = start + i;
+     const checked = done.includes(career + "-" + stepIndex);
+
+     return `
+      <div class="item">
+       <label class="checkline">
+        <input type="checkbox"
+         ${checked ? "checked" : ""}
+         onchange="toggleStep(${stepIndex},this.checked)">
+        <strong>${safeText(step)}</strong>
+       </label>
+       <p>${checked ? "✅ Completed" : "📌 Pending"}</p>
+      </div>
+     `;
+    }).join("")}
+   </div>
+  `;
  }).join("");
 }
+
 function toggleStep(i,checked){
  let done=read("cpDone",[]);
  const key=career+"-"+i;
