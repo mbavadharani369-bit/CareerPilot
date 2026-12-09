@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CareerPilot AI Assistant</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f3f5fb;
+    color: #222;
+}
+
+header {
+    background: #182848;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+}
+
+header p {
+    margin-bottom: 0;
+    color: #dce5ff;
+}
+
+.container {
+    max-width: 850px;
+    margin: 25px auto;
+    padding: 15px;
+}
+
+.back {
+    display: inline-block;
+    margin-bottom: 18px;
+    color: #182848;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 14px;
+    margin-bottom: 18px;
+    box-shadow: 0 3px 12px #00000010;
+}
+
+.categories {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.category {
+    padding: 15px;
+    border: 1px solid #dce2f0;
+    border-radius: 10px;
+    background: #f8f9ff;
+    cursor: pointer;
+    font-size: 15px;
+    text-align: left;
+}
+
+.category:hover {
+    background: #e8edff;
+}
+
+.chat-box {
+    height: 300px;
+    overflow-y: auto;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 15px;
+    background: #fafbff;
+}
+
+.message {
+    padding: 11px 14px;
+    border-radius: 12px;
+    margin: 9px 0;
+    max-width: 85%;
+    line-height: 1.5;
+}
+
+.bot {
+    background: #e8edff;
+    margin-right: auto;
+}
+
+.user {
+    background: #182848;
+    color: white;
+    margin-left: auto;
+}
+
+.input-area {
+    display: flex;
+    gap: 8px;
+}
+
+input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px;
+    border: 1px solid #ccc;
+    border-radius: 9px;
+    font-size: 15px;
+}
+
+button {
+    border: none;
+    background: #182848;
+    color: white;
+    padding: 13px 18px;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+.note {
+    color: #777;
+    font-size: 12px;
+    margin-top: 15px;
+}
+
+@media(max-width: 500px) {
+    .categories {
+        grid-template-columns: 1fr;
+    }
+
+    .input-area {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🤖 CareerPilot AI</h1>
+    <p>Your personal student career assistant</p>
+</header>
+
+<div class="container">
+
+    <a class="back" href="dashboard.html">
+        ← Back to Dashboard
+    </a>
+
+    <div class="card">
+        <h2>How can I help you?</h2>
+        <p>Select a service to get started.</p>
+
+        <div class="categories">
+            <button class="category" onclick="chooseTopic('Guide me to choose the right career.')">
+                🎯 AI Career Guide
+            </button>
+
+            <button class="category" onclick="chooseTopic('Create a learning plan for me.')">
+                📚 AI Learning Assistant
+            </button>
+
+            <button class="category" onclick="chooseTopic('Help me create my resume.')">
+                📄 Resume Builder
+            </button>
+
+            <button class="category" onclick="chooseTopic('Help me prepare for interviews.')">
+                🎤 Interview Coach
+            </button>
+
+            <button class="category" onclick="chooseTopic('Guide me to find jobs and internships.')">
+                💼 Job & Internship Guide
+            </button>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>CareerPilot Chat</h2>
+
+        <div class="chat-box" id="chatBox">
+            <div class="message bot">
+                Hello! 👋 Welcome to CareerPilot AI.
+                Choose a service or type your question below.
+            </div>
+        </div>
+
+        <div class="input-area">
+            <input
+                type="text"
+                id="question"
+                placeholder="Ask your career question..."
+            >
+
+            <button onclick="sendMessage()">Send</button>
+        </div>
+
+        <p class="note">
+            Prototype version: Live AI connection will be added
+            in the next development step.
+        </p>
+    </div>
+
+</div>
+
+<script>
+function chooseTopic(topic) {
+    document.getElementById("question").value = topic;
+}
+
+function sendMessage() {
+    const input = document.getElementById("question");
+    const chatBox = document.getElementById("chatBox");
+
+    const question = input.value.trim();
+
+    if (question === "") {
+        alert("Please enter your question.");
+        return;
+    }
+
+    const userMessage = document.createElement("div");
+    userMessage.className = "message user";
+    userMessage.textContent = question;
+
+    chatBox.appendChild(userMessage);
+
+    const botMessage = document.createElement("div");
+    botMessage.className = "message bot";
+    botMessage.textContent =
+        "Your question has been received! The secure AI connection is our next step.";
+
+    chatBox.appendChild(botMessage);
+
+    input.value = "";
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+document.getElementById("question").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        sendMessage();
+    }
+});
+</script>
+
+</body>
+</html>
