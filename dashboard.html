@@ -3,82 +3,75 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CareerPilot Dashboard</title>
+<title>CareerPilot 2.0 | Student Dashboard</title>
 
 <style>
-* { box-sizing: border-box; }
-
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #f4f1ff;
-    color: #292344;
+:root {
+ --primary:#6845c5;
+ --dark:#241b43;
+ --light:#f5f3fc;
+ --muted:#77718b;
+ --white:#fff;
+ --border:#e9e4f4;
 }
-
-header {
-    background: #38216d;
-    color: white;
-    padding: 18px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-header h2 { margin: 0; }
-
-button {
-    cursor: pointer;
-    padding: 11px 17px;
-    border: none;
-    border-radius: 7px;
-}
-
-header button {
-    background: white;
-    color: #38216d;
-}
-
-.container {
-    max-width: 950px;
-    margin: auto;
-    padding: 20px;
-}
-
-.welcome {
-    background: linear-gradient(120deg, #5934a0, #9575e8);
-    color: white;
-    padding: 28px;
-    border-radius: 15px;
-}
-
-.card {
-    background: white;
-    padding: 22px;
-    margin-top: 20px;
-    border-radius: 12px;
-    box-shadow: 0 3px 12px #ddd;
-}
-
-.card h2 { color: #5934a0; }
-
-li { padding: 7px 0; }
-
-input {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #ccc;
-    border-radius: 7px;
-}
-
-.primary {
-    background: #5934a0;
-    color: white;
-    margin-top: 12px;
-}
-
-footer {
-    text-align: center;
-    padding: 20px;
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--light);color:var(--dark)}
+button,input,select{font:inherit}
+button{cursor:pointer}
+header{height:68px;background:white;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 25px;position:sticky;top:0;z-index:10}
+.logo{font-size:23px;font-weight:bold;color:var(--primary)}
+.header-right{display:flex;align-items:center;gap:12px}
+.header-right button,.nav button{border:0;background:transparent;color:var(--dark);padding:10px}
+.logout{background:#eee9fb!important;color:var(--primary)!important;border-radius:8px}
+.layout{display:flex;min-height:calc(100vh - 68px)}
+.sidebar{width:225px;background:white;border-right:1px solid var(--border);padding:20px 13px;flex-shrink:0}
+.sidebar p{font-size:11px;color:#999;margin:15px 10px}
+.nav button{display:block;width:100%;text-align:left;border-radius:8px;margin:3px 0;font-size:13px}
+.nav button.active,.nav button:hover{background:#eee8fc;color:var(--primary);font-weight:bold}
+main{flex:1;min-width:0;padding:27px;max-width:1450px}
+.page{display:none}
+.page.active{display:block}
+.welcome{background:linear-gradient(115deg,#4b3295,#9771e7);padding:27px;border-radius:17px;color:white;margin-bottom:22px}
+.welcome h1{margin:0 0 10px;font-size:27px}
+.welcome p{line-height:1.6;margin:5px 0;color:#f0eaff}
+.welcome .goal{display:inline-block;background:#ffffff25;padding:9px 13px;border-radius:8px;margin-top:12px}
+.section-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:25px 0 15px;flex-wrap:wrap}
+.section-heading h2{font-size:19px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:15px}
+.card{background:white;border:1px solid var(--border);border-radius:13px;padding:19px;margin-bottom:15px}
+.card h3{font-size:15px;margin:0 0 10px;color:var(--dark)}
+.card p{font-size:13px;line-height:1.65;color:var(--muted)}
+.stat{font-size:26px;font-weight:bold;color:var(--primary);margin:12px 0}
+.small{font-size:12px;color:var(--muted)}
+.icon{font-size:25px;margin-bottom:10px}
+.tag{display:inline-block;background:#eee9fc;color:#6845c5;padding:5px 9px;border-radius:20px;font-size:11px;margin:4px 3px 0 0}
+.progress{height:9px;background:#eeeaf5;border-radius:20px;overflow:hidden;margin:12px 0}
+.progress span{display:block;height:100%;background:linear-gradient(90deg,#6845c5,#a181e8);border-radius:20px}
+.primary{background:var(--primary);color:white;border:0;border-radius:8px;padding:11px 16px}
+.secondary{background:#eee9fc;color:var(--primary);border:0;border-radius:8px;padding:10px 14px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #ddd6ed;border-radius:8px;margin:7px 0 13px;background:white}
+label{font-size:12px;font-weight:bold}
+.item{padding:14px;border:1px solid var(--border);border-radius:9px;margin:10px 0;background:white}
+.item h3{margin:0 0 7px;font-size:14px}
+.item p{margin:5px 0}
+.item button{margin-top:8px}
+.checkline{display:flex;align-items:center;gap:9px;font-size:13px;margin:12px 0}
+.checkline input{width:auto;margin:0}
+.profile-row{display:flex;justify-content:space-between;gap:15px;padding:13px 0;border-bottom:1px solid var(--border);font-size:13px}
+.profile-row span:first-child{color:var(--muted)}
+.result{padding:13px;background:#f0ebff;border-radius:8px;margin-top:13px;line-height:1.7;font-size:13px}
+.search{max-width:420px}
+footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
+.empty{color:var(--muted);font-size:13px;padding:12px}
+@media(max-width:800px){
+ .layout{display:block}
+ .sidebar{width:100%;padding:8px;position:sticky;top:68px;z-index:8;overflow-x:auto}
+ .sidebar p{display:none}
+ .nav{display:flex;width:max-content;gap:3px}
+ .nav button{width:auto;white-space:nowrap;font-size:12px}
+ main{padding:16px}
+ header{padding:0 15px}
+ .welcome h1{font-size:23px}
 }
 </style>
 </head>
@@ -86,125 +79,354 @@ footer {
 <body>
 
 <header>
-    <h2>CareerPilot 🚀</h2>
-    <button onclick="logout()">Logout</button>
+ <div class="logo">🚀 CareerPilot</div>
+ <div class="header-right">
+  <span id="headerStudent" class="small">Student</span>
+  <button class="logout" onclick="logout()">Logout ↗</button>
+ </div>
 </header>
 
-<div class="container">
+<div class="layout">
 
-<section class="welcome">
-    <h1>Welcome to CareerPilot!</h1>
-    <p>Your personal career development dashboard.</p>
-    <h3>Student: <span id="studentName">Student</span></h3>
-    <p>Email: <span id="studentEmail">Not available</span></p>
-    <h3>My Career Goal: <span id="careerGoal">Loading...</span></h3>
+<aside class="sidebar">
+ <nav class="nav">
+  <p>MAIN MENU</p>
+  <button class="active" onclick="openPage('overview',this)">🏠 Overview</button>
+  <button onclick="openPage('profile',this)">👤 My Profile</button>
+  <button onclick="openPage('assessment',this)">🧠 Skill Assessment</button>
+  <button onclick="openPage('roadmap',this)">🗺️ Career Roadmap</button>
+  <button onclick="openPage('people',this)">👥 People Finder</button>
+  <button onclick="openPage('projects',this)">💻 Project Hub</button>
+  <p>CAREER DEVELOPMENT</p>
+  <button onclick="openPage('courses',this)">📚 Courses</button>
+  <button onclick="openPage('jobs',this)">💼 Jobs & Internships</button>
+  <button onclick="openPage('planner',this)">📅 Study Planner</button>
+  <button onclick="openPage('assistant',this)">🤖 Career Assistant</button>
+  <button onclick="openPage('placement',this)">🎓 Placement Prep</button>
+  <button onclick="openPage('saved',this)">⭐ Saved Resources</button>
+ </nav>
+</aside>
+
+<main>
+
+<!-- OVERVIEW -->
+<section id="overview" class="page active">
+
+ <div class="welcome">
+  <h1>Welcome back, <span id="welcomeName">Student</span>! 👋</h1>
+  <p>Your career journey continues here. Learn, practice, grow and achieve your goals.</p>
+  <div class="goal">🎯 Your Career Goal: <strong id="welcomeGoal"></strong></div>
+ </div>
+
+ <div class="section-heading"><h2>📊 Your Dashboard Overview</h2></div>
+
+ <div class="grid">
+  <div class="card"><div class="icon">📚</div><div class="small">Total Skills</div><div class="stat" id="skillCount">0</div><p>Skills recommended for your career.</p></div>
+  <div class="card"><div class="icon">🗺️</div><div class="small">Roadmap Steps</div><div class="stat" id="stepCount">0</div><p>Milestones in your learning journey.</p></div>
+  <div class="card"><div class="icon">✅</div><div class="small">Completed Steps</div><div class="stat" id="completedCount">0</div><p>Your learning achievements.</p></div>
+  <div class="card"><div class="icon">⭐</div><div class="small">Saved Resources</div><div class="stat" id="savedCount">0</div><p>Your bookmarked opportunities.</p></div>
+ </div>
+
+ <div class="section-heading"><h2>📈 Overall Learning Progress</h2></div>
+ <div class="card">
+  <strong id="progressLabel">0% completed</strong>
+  <div class="progress"><span id="progressBar" style="width:0%"></span></div>
+  <p>Complete your roadmap milestones to improve your progress.</p>
+  <button class="primary" onclick="go('roadmap')">Continue Learning →</button>
+ </div>
+
+ <div class="section-heading"><h2>🚀 Recommended For You</h2></div>
+ <div class="grid" id="overviewRecommendations"></div>
+
+ <div class="section-heading"><h2>⚡ Quick Access</h2></div>
+ <div class="grid">
+  <div class="card"><h3>🧠 Test Your Skills</h3><p>Check your knowledge and discover improvement areas.</p><button class="secondary" onclick="go('assessment')">Start Assessment</button></div>
+  <div class="card"><h3>👥 Find Learners</h3><p>Explore other learners and their interests.</p><button class="secondary" onclick="go('people')">Find People</button></div>
+  <div class="card"><h3>🤖 Career Guidance</h3><p>Get suggestions for your career journey.</p><button class="secondary" onclick="go('assistant')">Ask CareerPilot</button></div>
+ </div>
 </section>
 
-<section class="card">
-    <h2>💻 Required Skills</h2>
-    <ul id="skills"></ul>
+<!-- PROFILE -->
+<section id="profile" class="page">
+ <div class="section-heading"><h2>👤 My Student Profile</h2></div>
+ <div class="card">
+  <h3>Personal Information</h3>
+  <div class="profile-row"><span>Full Name</span><strong id="profileName"></strong></div>
+  <div class="profile-row"><span>Email Address</span><strong id="profileEmail"></strong></div>
+  <div class="profile-row"><span>Career Interest</span><strong id="profileGoal"></strong></div>
+  <div class="profile-row"><span>Platform</span><strong>CareerPilot</strong></div>
+  <p class="small">Your information is displayed from your current browser account.</p>
+ </div>
+ <div class="card">
+  <h3>Update Career Goal</h3>
+  <label>Choose your new career interest</label>
+  <select id="newGoal">
+   <option>AI Developer</option><option>Data Analyst</option>
+   <option>Web Developer</option><option>Python Developer</option>
+  </select>
+  <button class="primary" onclick="updateGoal()">Update My Career</button>
+  <p id="goalMessage"></p>
+ </div>
 </section>
 
-<section class="card">
-    <h2>📚 Learning Roadmap</h2>
-    <ol id="roadmap"></ol>
+<!-- ASSESSMENT -->
+<section id="assessment" class="page">
+ <div class="section-heading"><h2>🧠 Skill Assessment</h2></div>
+ <div class="card">
+  <h3>Discover Your Knowledge Level</h3>
+  <p>Answer these questions to check your basic technical knowledge.</p>
+  <div id="quiz"></div>
+  <button class="primary" onclick="submitQuiz()">Submit Assessment</button>
+  <div id="quizResult"></div>
+ </div>
+ <div class="card">
+  <h3>🎯 Your Recommended Skills</h3>
+  <p>Compare your current knowledge with the skills required for your selected career.</p>
+  <div id="skillGap"></div>
+ </div>
 </section>
 
-<section class="card">
-    <h2>🎓 Recommended Courses</h2>
-    <ul id="courses"></ul>
+<!-- ROADMAP -->
+<section id="roadmap" class="page">
+ <div class="section-heading"><h2>🗺️ Personalized Career Roadmap</h2></div>
+ <div class="card">
+  <h3 id="roadmapTitle"></h3>
+  <p>Complete each milestone and track your learning progress.</p>
+  <div id="roadmapList"></div>
+ </div>
 </section>
 
-<section class="card">
-    <h2>💼 Job Opportunities</h2>
-    <ul id="jobs"></ul>
+<!-- PEOPLE FINDER -->
+<section id="people" class="page">
+ <div class="section-heading"><h2>👥 People Finder</h2></div>
+ <div class="card">
+  <h3>Discover Other Learners</h3>
+  <p>Search demo learner profiles by name, career or technical skills.</p>
+  <input class="search" id="peopleSearch" placeholder="Search name, skill or career..." oninput="searchPeople()">
+  <div class="grid" id="peopleList"></div>
+  <p class="small">Demo profiles are shown here. Real student discovery requires a shared database and registered student profiles.</p>
+ </div>
 </section>
 
-<section class="card">
-    <h2>🤖 AI Career Guidance</h2>
-    <p>Ask a question about your career:</p>
-    <input id="question" placeholder="What project should I build?">
-    <button class="primary" onclick="askAI()">Ask CareerPilot</button>
-    <p id="answer"></p>
+<!-- PROJECT HUB -->
+<section id="projects" class="page">
+ <div class="section-heading"><h2>💻 Project Hub</h2></div>
+ <p class="small">Build practical projects to strengthen your portfolio.</p>
+ <div class="grid" id="projectList"></div>
 </section>
 
+<!-- COURSES -->
+<section id="courses" class="page">
+ <div class="section-heading"><h2>📚 Recommended Courses</h2></div>
+ <div class="grid" id="courseList"></div>
+</section>
+
+<!-- JOBS -->
+<section id="jobs" class="page">
+ <div class="section-heading"><h2>💼 Jobs & Internships</h2></div>
+ <div class="card">
+  <h3>Career Opportunities</h3>
+  <p>Explore external job and internship platforms for your selected career.</p>
+  <div id="jobList"></div>
+ </div>
+</section>
+
+<!-- PLANNER -->
+<section id="planner" class="page">
+ <div class="section-heading"><h2>📅 Weekly Study Planner</h2></div>
+ <div class="card">
+  <h3>Plan Your Learning Week</h3>
+  <p>Add your learning tasks and mark them complete.</p>
+  <label>Study task</label>
+  <input id="taskInput" placeholder="Example: Practice Python loops">
+  <label>Study day</label>
+  <select id="taskDay">
+   <option>Monday</option><option>Tuesday</option><option>Wednesday</option>
+   <option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option>
+  </select>
+  <button class="primary" onclick="addTask()">Add Study Task</button>
+  <div id="taskList"></div>
+ </div>
+</section>
+
+<!-- ASSISTANT -->
+<section id="assistant" class="page">
+ <div class="section-heading"><h2>🤖 CareerPilot Assistant</h2></div>
+ <div class="card">
+  <h3>Your Career Guidance Assistant</h3>
+  <p>Ask questions about your career, skills, projects and learning roadmap.</p>
+  <input id="aiQuestion" placeholder="Example: Which project should I build?">
+  <button class="primary" onclick="askAI()">Ask CareerPilot</button>
+  <div id="aiAnswer" class="result">Hello! Ask me a career-related question to get a suggestion.</div>
+  <p class="small">This version uses predefined guidance, not a connected live AI model.</p>
+ </div>
+</section>
+
+<!-- PLACEMENT -->
+<section id="placement" class="page">
+ <div class="section-heading"><h2>🎓 Placement Preparation</h2></div>
+ <div class="grid">
+  <div class="card"><h3>📝 Resume Preparation</h3><p>Learn how to build a professional resume.</p><a href="https://www.canva.com/resumes/" target="_blank">Explore Resume Templates ↗</a></div>
+  <div class="card"><h3>🎤 Interview Practice</h3><p>Prepare for technical and HR interview questions.</p><a href="https://www.geeksforgeeks.org/interview-preparation/" target="_blank">Practice Interviews ↗</a></div>
+  <div class="card"><h3>🗣️ Communication Skills</h3><p>Improve English speaking and professional communication.</p><a href="https://learnenglish.britishcouncil.org/" target="_blank">Start Learning ↗</a></div>
+  <div class="card"><h3>🧮 Aptitude Practice</h3><p>Practice quantitative aptitude and logical reasoning.</p><a href="https://www.indiabix.com/" target="_blank">Practice Aptitude ↗</a></div>
+ </div>
+</section>
+
+<!-- SAVED -->
+<section id="saved" class="page">
+ <div class="section-heading"><h2>⭐ Saved Resources</h2></div>
+ <div class="card">
+  <p>Your bookmarked courses, projects and career resources appear here.</p>
+  <div id="savedList"></div>
+ </div>
+</section>
+
+<footer>© 2026 CareerPilot | Learn • Grow • Achieve 🚀</footer>
+
+</main>
 </div>
 
-<footer>
-    © 2026 CareerPilot | Your Future, Our Guidance
-</footer>
-
 <script>
+const studentName = localStorage.getItem("studentName") || "Student";
+const studentEmail = localStorage.getItem("email") || "Not available";
+
+let career = localStorage.getItem("careerPilotGoal") || "AI Developer";
+
 const careerData = {
-    "AI Developer": {
-        skills: ["Python", "NumPy", "Pandas", "Machine Learning", "Deep Learning", "Generative AI"],
-        roadmap: ["Learn Python basics", "Learn NumPy and Pandas", "Study Mathematics", "Learn Machine Learning", "Explore Deep Learning", "Build AI projects"],
-        courses: ["Python for Beginners", "Data Analysis with Python", "Machine Learning Fundamentals", "Generative AI Fundamentals"],
-        jobs: ["AI Intern", "Junior AI Developer", "Machine Learning Intern"]
-    },
-
-    "Data Analyst": {
-        skills: ["Excel", "SQL", "Python", "NumPy", "Pandas", "Power BI"],
-        roadmap: ["Learn Excel", "Learn SQL", "Learn Python basics", "Practice Pandas", "Learn Power BI", "Build data analysis projects"],
-        courses: ["Excel for Beginners", "SQL Fundamentals", "Python for Data Analysis", "Power BI Course"],
-        jobs: ["Data Analyst Intern", "Junior Data Analyst", "Business Analyst"]
-    },
-
-    "Web Developer": {
-        skills: ["HTML", "CSS", "JavaScript", "React", "Git", "Responsive Design"],
-        roadmap: ["Learn HTML", "Learn CSS", "Practice JavaScript", "Learn React", "Understand Git and GitHub", "Build websites"],
-        courses: ["HTML and CSS Basics", "JavaScript for Beginners", "React Fundamentals", "Web Development Projects"],
-        jobs: ["Web Developer Intern", "Frontend Developer", "Junior Web Developer"]
-    },
-
-    "Python Developer": {
-        skills: ["Python", "OOP", "Data Structures", "Django", "APIs", "SQL"],
-        roadmap: ["Learn Python basics", "Study OOP", "Practice Data Structures", "Learn Django", "Understand APIs", "Build Python projects"],
-        courses: ["Python for Beginners", "Object-Oriented Programming", "Django Fundamentals", "Python Project Development"],
-        jobs: ["Python Developer Intern", "Junior Python Developer", "Backend Developer"]
-    }
+ "AI Developer":{
+ skills:["Python","Mathematics","NumPy","Pandas","Machine Learning","Deep Learning","Generative AI"],
+ roadmap:["Python Programming Basics","Mathematics for AI","NumPy and Pandas","Machine Learning","Deep Learning","Generative AI","Build AI Projects"],
+ projects:["AI Chatbot","Image Classification","Movie Recommendation System"],
+ courses:[
+ ["Python Basics","https://www.w3schools.com/python/"],
+ ["NumPy and Pandas","https://www.w3schools.com/python/numpy/"],
+ ["Machine Learning","https://www.coursera.org/learn/machine-learning"],
+ ["Generative AI","https://www.cloudskillsboost.google/"]
+ ],
+ jobs:["AI Intern","Machine Learning Intern","Junior AI Developer"]
+ },
+ "Data Analyst":{
+ skills:["Excel","SQL","Python","Statistics","NumPy","Pandas","Power BI"],
+ roadmap:["Excel Fundamentals","SQL and Database","Python Programming","Statistics","NumPy and Pandas","Power BI Visualization","Real-World Data Projects"],
+ projects:["Sales Data Analysis","Student Performance Dashboard","Customer Insights Analysis"],
+ courses:[
+ ["Excel Learning","https://support.microsoft.com/excel"],
+ ["SQL Fundamentals","https://www.w3schools.com/sql/"],
+ ["Python for Data Analysis","https://www.kaggle.com/learn/python"],
+ ["Power BI","https://learn.microsoft.com/en-us/training/powerplatform/power-bi/"]
+ ],
+ jobs:["Data Analyst Intern","Junior Data Analyst","Business Analyst"]
+ },
+ "Web Developer":{
+ skills:["HTML","CSS","JavaScript","Responsive Design","Git","React","APIs"],
+ roadmap:["HTML Fundamentals","CSS and Responsive Design","JavaScript","Git and GitHub","React","APIs","Build Web Projects"],
+ projects:["Portfolio Website","E-Commerce Website","Student Management Website"],
+ courses:[
+ ["HTML and CSS","https://www.w3schools.com/html/"],
+ ["JavaScript","https://www.w3schools.com/js/"],
+ ["React","https://react.dev/learn"],
+ ["Git and GitHub","https://docs.github.com/en/get-started"]
+ ],
+ jobs:["Frontend Developer Intern","Web Developer","Junior React Developer"]
+ },
+ "Python Developer":{
+ skills:["Python","OOP","Data Structures","SQL","Django","APIs","Git"],
+ roadmap:["Python Basics","Object-Oriented Programming","Data Structures","SQL","Django","REST APIs","Build Python Projects"],
+ projects:["Expense Tracker","Weather Application","Student Management System"],
+ courses:[
+ ["Python Basics","https://www.w3schools.com/python/"],
+ ["Python OOP","https://docs.python.org/3/tutorial/classes.html"],
+ ["SQL","https://www.w3schools.com/sql/"],
+ ["Django","https://docs.djangoproject.com/en/stable/"]
+ ],
+ jobs:["Python Developer Intern","Junior Python Developer","Backend Developer"]
+ }
 };
 
-const career = localStorage.getItem("careerPilotGoal") || "AI Developer";
-const data = careerData[career] || careerData["AI Developer"];
-
-document.getElementById("careerGoal").textContent = career;
-document.getElementById("studentName").textContent =
-    localStorage.getItem("studentName") || "Student";
-document.getElementById("studentEmail").textContent =
-    localStorage.getItem("email") || "Not available";
-
-function showList(id, items) {
-    document.getElementById(id).innerHTML =
-        items.map(item => "<li>" + item + "</li>").join("");
+function getData(){return careerData[career] || careerData["AI Developer"];}
+function read(key,fallback){try{return JSON.parse(localStorage.getItem(key)) ?? fallback;}catch(e){return fallback;}}
+function write(key,value){localStorage.setItem(key,JSON.stringify(value));}
+function go(id){
+ const btn=[...document.querySelectorAll(".nav button")].find(b=>b.getAttribute("onclick").includes("'"+id+"'"));
+ openPage(id,btn);
+}
+function openPage(id,button){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+ if(button)button.classList.add("active");
+ window.scrollTo(0,0);
 }
 
-showList("skills", data.skills);
-showList("roadmap", data.roadmap);
-showList("courses", data.courses);
-showList("jobs", data.jobs);
-
-function askAI() {
-    const question = document.getElementById("question").value.trim();
-    const answer = document.getElementById("answer");
-
-    if (!question) {
-        answer.textContent = "Please enter a question.";
-        return;
-    }
-
-    answer.textContent =
-        "CareerPilot Suggestion: For " + career +
-        ", start with " + data.skills[0] +
-        ". Follow your roadmap and build a small project. " +
-        "This is sample guidance, not a live AI response.";
+function updateGoal(){
+ const value=document.getElementById("newGoal").value;
+ career=value;
+ localStorage.setItem("careerPilotGoal",career);
+ render();
+ document.getElementById("goalMessage").textContent="Career goal updated successfully!";
 }
 
-function logout() {
-    localStorage.removeItem("loggedIn");
-    window.location.href = "index.html";
+function render(){
+ const d=getData();
+ document.getElementById("headerStudent").textContent=studentName;
+ document.getElementById("welcomeName").textContent=studentName;
+ document.getElementById("welcomeGoal").textContent=career;
+ document.getElementById("profileName").textContent=studentName;
+ document.getElementById("profileEmail").textContent=studentEmail;
+ document.getElementById("profileGoal").textContent=career;
+ document.getElementById("newGoal").value=career;
+ document.getElementById("skillCount").textContent=d.skills.length;
+ document.getElementById("stepCount").textContent=d.roadmap.length;
+ document.getElementById("roadmapTitle").textContent=career+" Learning Journey";
+ renderRoadmap();
+ renderProjects();
+ renderCourses();
+ renderJobs();
+ renderOverview();
+ renderSaved();
+ renderSkillGap();
+ updateStats();
 }
-</script>
 
+function renderRoadmap(){
+ const d=getData(),done=read("cpDone",[]);
+ document.getElementById("roadmapList").innerHTML=d.roadmap.map((step,i)=>`
+ <div class="item">
+  <label class="checkline">
+   <input type="checkbox" ${done.includes(career+"-"+i)?"checked":""} onchange="toggleStep(${i},this.checked)">
+   <strong>Step ${i+1}: ${step}</strong>
+  </label>
+  <p>${done.includes(career+"-"+i)?"Completed successfully!":"Learn and practice this topic before moving to the next step."}</p>
+ </div>`).join("");
+}
+
+function toggleStep(i,checked){
+ let done=read("cpDone",[]);
+ const key=career+"-"+i;
+ done=checked?[...new Set([...done,key])]:done.filter(x=>x!==key);
+ write("cpDone",done);
+ renderRoadmap();
+ updateStats();
+}
+
+function updateStats(){
+ const done=read("cpDone",[]).filter(x=>x.startsWith(career+"-"));
+ const total=getData().roadmap.length;
+ const pct=Math.round(done.length/total*100);
+ document.getElementById("completedCount").textContent=done.length;
+ document.getElementById("progressLabel").textContent=pct+"% completed";
+ document.getElementById("progressBar").style.width=pct+"%";
+ document.getElementById("savedCount").textContent=read("cpSaved",[]).length;
+}
+
+function renderOverview(){
+ const d=getData();
+ document.getElementById("overviewRecommendations").innerHTML=[
+ ["🧠 Skill Assessment","Test your technical knowledge.","assessment"],
+ ["🗺️ Learning Roadmap","Follow your personalized career journey.","roadmap"],
+ ["💻 Project Hub","Build projects related to your career.","projects"],
+ ["👥 People Finder","Explore other learners.","people"]
+ ].map(x=>`<div class="card"><div class="icon">${x[0].split(" ")[0]}</div><h3>${x[0].substring(x[0].indexOf(" ")+1)}</h3><p>${x[1]}</p><button class="secondary" onclick="go(
 </body>
 </html>
