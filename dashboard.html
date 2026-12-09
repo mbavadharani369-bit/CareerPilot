@@ -6,9 +6,7 @@
 <title>CareerPilot Dashboard</title>
 
 <style>
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
     margin: 0;
@@ -20,22 +18,24 @@ body {
 header {
     background: #38216d;
     color: white;
-    padding: 20px;
+    padding: 18px;
     display: flex;
     justify-content: space-between;
     align-items: center;
 }
 
-header h2 {
-    margin: 0;
+header h2 { margin: 0; }
+
+button {
+    cursor: pointer;
+    padding: 11px 17px;
+    border: none;
+    border-radius: 7px;
 }
 
 header button {
     background: white;
     color: #38216d;
-    border: none;
-    padding: 10px 18px;
-    border-radius: 7px;
 }
 
 .container {
@@ -47,12 +47,8 @@ header button {
 .welcome {
     background: linear-gradient(120deg, #5934a0, #9575e8);
     color: white;
-    padding: 30px;
+    padding: 28px;
     border-radius: 15px;
-}
-
-.welcome h1 {
-    margin-top: 0;
 }
 
 .card {
@@ -63,13 +59,9 @@ header button {
     box-shadow: 0 3px 12px #ddd;
 }
 
-.card h2 {
-    color: #5934a0;
-}
+.card h2 { color: #5934a0; }
 
-li {
-    padding: 7px 0;
-}
+li { padding: 7px 0; }
 
 input {
     width: 100%;
@@ -78,16 +70,9 @@ input {
     border-radius: 7px;
 }
 
-button {
-    cursor: pointer;
-}
-
-.ask-button {
+.primary {
     background: #5934a0;
     color: white;
-    padding: 12px 20px;
-    border: none;
-    border-radius: 7px;
     margin-top: 12px;
 }
 
@@ -107,76 +92,41 @@ footer {
 
 <div class="container">
 
-    <section class="welcome">
-        <h1>Welcome to CareerPilot!</h1>
-        <p>Your personal career development dashboard.</p>
-        <h3>My Career Goal: <span id="careerGoal">Loading...</span></h3>
-    </section>
+<section class="welcome">
+    <h1>Welcome to CareerPilot!</h1>
+    <p>Your personal career development dashboard.</p>
+    <h3>Student: <span id="studentName">Student</span></h3>
+    <p>Email: <span id="studentEmail">Not available</span></p>
+    <h3>My Career Goal: <span id="careerGoal">Loading...</span></h3>
+</section>
 
-    <section class="card">
-        <h2>👩‍🎓 Student Profile</h2>
-        <p>Name: <span id="studentName">Student</span></p>
-        <p>Email: <span id="studentEmail">Not available</span></p>
-    </section>
+<section class="card">
+    <h2>💻 Required Skills</h2>
+    <ul id="skills"></ul>
+</section>
 
-    <section class="card">
-        <h2>💻 Required Skills</h2>
-        <ul>
-            <li>Python Programming</li>
-            <li>Mathematics and Statistics</li>
-            <li>NumPy and Pandas</li>
-            <li>Machine Learning</li>
-            <li>Deep Learning</li>
-            <li>Generative AI</li>
-        </ul>
-    </section>
+<section class="card">
+    <h2>📚 Learning Roadmap</h2>
+    <ol id="roadmap"></ol>
+</section>
 
-    <section class="card">
-        <h2>📚 Learning Roadmap</h2>
-        <ol>
-            <li>Learn Python Basics</li>
-            <li>Learn NumPy and Pandas</li>
-            <li>Study Mathematics and Statistics</li>
-            <li>Learn Machine Learning</li>
-            <li>Explore Deep Learning</li>
-            <li>Build AI Projects</li>
-        </ol>
-    </section>
+<section class="card">
+    <h2>🎓 Recommended Courses</h2>
+    <ul id="courses"></ul>
+</section>
 
-    <section class="card">
-        <h2>🎓 Recommended Courses</h2>
-        <ul>
-            <li>Python for Beginners</li>
-            <li>Data Analysis with Python</li>
-            <li>Machine Learning Fundamentals</li>
-            <li>Generative AI Fundamentals</li>
-        </ul>
-    </section>
+<section class="card">
+    <h2>💼 Job Opportunities</h2>
+    <ul id="jobs"></ul>
+</section>
 
-    <section class="card">
-        <h2>💼 Job Opportunities</h2>
-        <ul>
-            <li>AI Intern</li>
-            <li>Python Developer</li>
-            <li>Machine Learning Intern</li>
-            <li>Junior AI Developer</li>
-        </ul>
-    </section>
-
-    <section class="card">
-        <h2>🤖 AI Career Guidance</h2>
-        <p>Ask a question about your career.</p>
-
-        <input id="question"
-        type="text"
-        placeholder="What skills should I learn?">
-
-        <button class="ask-button" onclick="askAI()">
-            Ask CareerPilot
-        </button>
-
-        <p id="answer"></p>
-    </section>
+<section class="card">
+    <h2>🤖 AI Career Guidance</h2>
+    <p>Ask a question about your career:</p>
+    <input id="question" placeholder="What project should I build?">
+    <button class="primary" onclick="askAI()">Ask CareerPilot</button>
+    <p id="answer"></p>
+</section>
 
 </div>
 
@@ -185,21 +135,57 @@ footer {
 </footer>
 
 <script>
-const career =
-    localStorage.getItem("careerPilotGoal") || "Not selected";
+const careerData = {
+    "AI Developer": {
+        skills: ["Python", "NumPy", "Pandas", "Machine Learning", "Deep Learning", "Generative AI"],
+        roadmap: ["Learn Python basics", "Learn NumPy and Pandas", "Study Mathematics", "Learn Machine Learning", "Explore Deep Learning", "Build AI projects"],
+        courses: ["Python for Beginners", "Data Analysis with Python", "Machine Learning Fundamentals", "Generative AI Fundamentals"],
+        jobs: ["AI Intern", "Junior AI Developer", "Machine Learning Intern"]
+    },
+
+    "Data Analyst": {
+        skills: ["Excel", "SQL", "Python", "NumPy", "Pandas", "Power BI"],
+        roadmap: ["Learn Excel", "Learn SQL", "Learn Python basics", "Practice Pandas", "Learn Power BI", "Build data analysis projects"],
+        courses: ["Excel for Beginners", "SQL Fundamentals", "Python for Data Analysis", "Power BI Course"],
+        jobs: ["Data Analyst Intern", "Junior Data Analyst", "Business Analyst"]
+    },
+
+    "Web Developer": {
+        skills: ["HTML", "CSS", "JavaScript", "React", "Git", "Responsive Design"],
+        roadmap: ["Learn HTML", "Learn CSS", "Practice JavaScript", "Learn React", "Understand Git and GitHub", "Build websites"],
+        courses: ["HTML and CSS Basics", "JavaScript for Beginners", "React Fundamentals", "Web Development Projects"],
+        jobs: ["Web Developer Intern", "Frontend Developer", "Junior Web Developer"]
+    },
+
+    "Python Developer": {
+        skills: ["Python", "OOP", "Data Structures", "Django", "APIs", "SQL"],
+        roadmap: ["Learn Python basics", "Study OOP", "Practice Data Structures", "Learn Django", "Understand APIs", "Build Python projects"],
+        courses: ["Python for Beginners", "Object-Oriented Programming", "Django Fundamentals", "Python Project Development"],
+        jobs: ["Python Developer Intern", "Junior Python Developer", "Backend Developer"]
+    }
+};
+
+const career = localStorage.getItem("careerPilotGoal") || "AI Developer";
+const data = careerData[career] || careerData["AI Developer"];
 
 document.getElementById("careerGoal").textContent = career;
-
 document.getElementById("studentName").textContent =
     localStorage.getItem("studentName") || "Student";
-
 document.getElementById("studentEmail").textContent =
     localStorage.getItem("email") || "Not available";
 
-function askAI() {
-    const question =
-        document.getElementById("question").value.trim();
+function showList(id, items) {
+    document.getElementById(id).innerHTML =
+        items.map(item => "<li>" + item + "</li>").join("");
+}
 
+showList("skills", data.skills);
+showList("roadmap", data.roadmap);
+showList("courses", data.courses);
+showList("jobs", data.jobs);
+
+function askAI() {
+    const question = document.getElementById("question").value.trim();
     const answer = document.getElementById("answer");
 
     if (!question) {
@@ -208,9 +194,10 @@ function askAI() {
     }
 
     answer.textContent =
-        "CareerPilot Suggestion: Start with Python basics, " +
-        "practice regularly, and build small projects. " +
-        "This is a sample response, not a live AI answer.";
+        "CareerPilot Suggestion: For " + career +
+        ", start with " + data.skills[0] +
+        ". Follow your roadmap and build a small project. " +
+        "This is sample guidance, not a live AI response.";
 }
 
 function logout() {
