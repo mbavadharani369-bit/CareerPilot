@@ -1,95 +1,149 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CareerPilot - Your Career Guide</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CareerPilot - Student Career Platform</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
 
-        body {
-            background: #f4f6ff;
-            color: #222;
-        }
+body {
+    background: #f3f2ff;
+    color: #202044;
+}
 
-        header {
-            background: #182848;
-            color: white;
-            padding: 20px;
-            text-align: center;
-        }
+header {
+    background: linear-gradient(120deg,#243b91,#7545c9);
+    color: white;
+    padding: 22px;
+    text-align: center;
+}
 
-        nav {
-            background: #263e70;
-            padding: 15px;
-            text-align: center;
-        }
+header h1 { font-size: 30px; }
+header p { margin-top: 7px; }
 
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin: 12px;
-        }
+nav {
+    background: #202b65;
+    padding: 15px;
+    text-align: center;
+}
 
-        .hero {
-            text-align: center;
-            padding: 60px 20px;
-        }
+nav button {
+    background: transparent;
+    border: none;
+    color: white;
+    margin: 5px 12px;
+    cursor: pointer;
+    font-size: 15px;
+}
 
-        .hero h2 {
-            font-size: 32px;
-            color: #182848;
-        }
+.container {
+    max-width: 850px;
+    margin: 35px auto;
+    padding: 20px;
+}
 
-        .hero p {
-            margin: 15px;
-            font-size: 17px;
-        }
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 5px 22px #25206018;
+    margin-bottom: 22px;
+}
 
-        button {
-            background: #4169e1;
-            color: white;
-            border: none;
-            padding: 12px 25px;
-            border-radius: 8px;
-            cursor: pointer;
-        }
+h2 {
+    color: #4938a7;
+    margin-bottom: 18px;
+}
 
-        .cards {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 20px;
-            padding: 30px;
-        }
+input, select {
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0;
+    border: 1px solid #d6d2ee;
+    border-radius: 8px;
+    font-size: 15px;
+}
 
-        .card {
-            background: white;
-            padding: 25px;
-            width: 250px;
-            border-radius: 12px;
-            text-align: center;
-            box-shadow: 0 3px 12px #0001;
-        }
+.primary {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(100deg,#4355cf,#8749d0);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 12px;
+}
 
-        .card h3 {
-            color: #263e70;
-            margin-bottom: 12px;
-        }
+.secondary {
+    background: #eae7ff;
+    color: #4938a7;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+}
 
-        footer {
-            background: #182848;
-            color: white;
-            text-align: center;
-            padding: 20px;
-        }
-    </style>
+.hidden { display: none; }
+
+.hero {
+    text-align: center;
+    padding: 35px 10px;
+}
+
+.hero h2 { font-size: 32px; }
+
+.hero p {
+    margin: 15px 0;
+    color: #666;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
+    gap: 18px;
+}
+
+.career {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px #00000010;
+}
+
+.career h3 {
+    color: #5541b5;
+    margin-bottom: 12px;
+}
+
+.career p {
+    color: #666;
+    line-height: 1.5;
+}
+
+footer {
+    background: #202b65;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+.message {
+    color: #4938a7;
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+</style>
 </head>
 
 <body>
@@ -100,37 +154,213 @@
 </header>
 
 <nav>
-    <a href="#">Home</a>
-    <a href="#careers">Careers</a>
-    <a href="#about">About</a>
+    <button onclick="showPage('home')">Home</button>
+    <button onclick="showPage('register')">Register</button>
+    <button onclick="showPage('login')">Login</button>
 </nav>
 
-<section class="hero">
-    <h2>Build Your Dream Career!</h2>
-    <p>Discover your skills, explore careers and prepare for your future.</p>
-    <button onclick="startCareer()">Get Started</button>
-</section>
+<div class="container">
 
-<section class="cards" id="careers">
-
-    <div class="card">
-        <h3>💻 AI Developer</h3>
-        <p>Learn Python, AI and Machine Learning.</p>
+<!-- HOME PAGE -->
+<section id="home">
+    <div class="hero">
+        <h2>Build Your Dream Career!</h2>
+        <p>Discover your skills, explore careers and prepare for your future.</p>
+        <button class="primary" onclick="showPage('register')">
+            Get Started
+        </button>
     </div>
 
-    <div class="card">
-        <h3>📊 Data Analyst</h3>
-        <p>Learn SQL, Excel, Python and Power BI.</p>
-    </div>
+    <div class="grid">
+        <div class="career">
+            <h3>💻 AI Developer</h3>
+            <p>Learn Python, AI and Machine Learning.</p>
+        </div>
 
-    <div class="card">
-        <h3>🌐 Web Developer</h3>
-        <p>Learn HTML, CSS, JavaScript and React.</p>
-    </div>
+        <div class="career">
+            <h3>📊 Data Analyst</h3>
+            <p>Learn SQL, Excel, Python and Power BI.</p>
+        </div>
 
+        <div class="career">
+            <h3>🌐 Web Developer</h3>
+            <p>Learn HTML, CSS, JavaScript and React.</p>
+        </div>
+    </div>
 </section>
 
-<section>
+<!-- REGISTER PAGE -->
+<section id="register" class="hidden">
+    <div class="card">
+        <h2>📝 Student Registration</h2>
+
+        <form id="registerForm">
+            <input id="regName" type="text"
+                placeholder="Enter your full name" required>
+
+            <input id="regEmail" type="email"
+                placeholder="Enter your email" required>
+
+            <input id="regPassword" type="password"
+                placeholder="Create a demo password (6+ characters)"
+                minlength="6" required>
+
+            <button class="primary" type="submit">
+                Create Account
+            </button>
+        </form>
+
+        <p id="registerMessage" class="message"></p>
+
+        <p style="margin-top:18px">
+            Already registered?
+            <button class="secondary" onclick="showPage('login')">
+                Login
+            </button>
+        </p>
+    </div>
 </section>
+
+<!-- LOGIN PAGE -->
+<section id="login" class="hidden">
+    <div class="card">
+        <h2>🔐 Student Login</h2>
+
+        <form id="loginForm">
+            <input id="loginEmail" type="email"
+                placeholder="Enter your registered email" required>
+
+            <button class="primary" type="submit">
+                Continue to Dashboard
+            </button>
+        </form>
+
+        <p id="loginMessage" class="message"></p>
+    </div>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="hidden">
+    <div class="card">
+        <h2>🎓 Student Dashboard</h2>
+
+        <h3>Welcome, <span id="studentName">Student</span>!</h3>
+
+        <p style="margin-top:15px">
+            Email: <span id="studentEmail"></span>
+        </p>
+
+        <h2 style="margin-top:30px">Choose Your Career</h2>
+
+        <select id="careerChoice">
+            <option value="">Select your career</option>
+            <option>AI Developer</option>
+            <option>Data Analyst</option>
+            <option>Web Developer</option>
+        </select>
+
+        <button class="primary" onclick="saveCareer()">
+            Save Career Goal
+        </button>
+
+        <p id="careerMessage" class="message"></p>
+
+        <button class="secondary" onclick="logout()"
+            style="margin-top:25px">
+            Logout
+        </button>
+    </div>
+</section>
+
+</div>
+
+<footer>
+    <p>© 2026 CareerPilot | Your Future, Our Guidance</p>
+</footer>
+
+<script>
+
+function showPage(page) {
+    const pages = ['home','register','login','dashboard'];
+
+    pages.forEach(function(id) {
+        document.getElementById(id).classList.add('hidden');
+    });
+
+    document.getElementById(page).classList.remove('hidden');
+}
+
+document.getElementById('registerForm')
+.addEventListener('submit', function(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById('regName').value.trim();
+    const email = document.getElementById('regEmail').value.trim();
+
+    if (!name || !email) return;
+
+    const student = {
+        name: name,
+        email: email
+    };
+
+    localStorage.setItem('careerPilotStudent',
+        JSON.stringify(student));
+
+    document.getElementById('registerMessage').textContent =
+        'Registration successful! Please login.';
+
+    document.getElementById('registerForm').reset();
+
+    setTimeout(function() {
+        showPage('login');
+    }, 1000);
+});
+
+document.getElementById('loginForm')
+.addEventListener('submit', function(event) {
+
+    event.preventDefault();
+
+    const email = document.getElementById('loginEmail').value.trim();
+    const student = JSON.parse(
+        localStorage.getItem('careerPilotStudent') || 'null'
+    );
+
+    if (!student || student.email !== email) {
+        document.getElementById('loginMessage').textContent =
+            'Student not found. Please register first.';
+        return;
+    }
+
+    document.getElementById('studentName').textContent = student.name;
+    document.getElementById('studentEmail').textContent = student.email;
+
+    document.getElementById('loginForm').reset();
+    showPage('dashboard');
+});
+
+function saveCareer() {
+    const career = document.getElementById('careerChoice').value;
+
+    if (!career) {
+        document.getElementById('careerMessage').textContent =
+            'Please select a career.';
+        return;
+    }
+
+    localStorage.setItem('careerPilotGoal', career);
+
+    document.getElementById('careerMessage').textContent =
+        'Your career goal saved: ' + career;
+}
+
+function logout() {
+    showPage('home');
+}
+
+</script>
+
 </body>
 </html>
