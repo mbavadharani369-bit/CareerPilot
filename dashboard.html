@@ -488,68 +488,94 @@ function render(){
  renderTasks();
  updateStats();
 }
+
 function renderRoadmap(){
  const d = getData();
  const done = read("cpDone", []);
 
  const levels = [
-{name:"Beginner Level", icon:"🌱", desc:"Build your fundamentals.", duration:"2–3 Weeks"},  {name:"Intermediate Level", icon:"⚡", desc:"Develop practical skills."},
-{name:"Intermediate Level", icon:"⚡", desc:"Develop practical skills.", duration:"3–4 Weeks"},
-{name:"Advanced Level", icon:"🚀", desc:"Learn advanced concepts.", duration:"4–5 Weeks"},
-{name:"Project Level", icon:"💻", desc:"Build real-world projects.", duration:"2–3 Weeks"}
+  {
+   name:"Beginner Level",
+   icon:"🌱",
+   desc:"Build your fundamentals.",
+   duration:"2–3 Weeks"
+  },
+  {
+   name:"Intermediate Level",
+   icon:"⚡",
+   desc:"Develop practical skills.",
+   duration:"3–4 Weeks"
+  },
+  {
+   name:"Advanced Level",
+   icon:"🚀",
+   desc:"Learn advanced concepts.",
+   duration:"4–5 Weeks"
+  },
+  {
+   name:"Project Level",
+   icon:"💻",
+   desc:"Build real-world projects.",
+   duration:"2–3 Weeks"
+  }
+ ];
+
  const roadmap = d.roadmap;
 
  document.getElementById("roadmapList").innerHTML =
- levels.map((level, index) => {
+ levels.map((level,index)=>{
+
   const start = Math.floor(index * roadmap.length / 4);
   const end = Math.floor((index + 1) * roadmap.length / 4);
-  const steps = roadmap.slice(start, end);
-  const completed = steps.filter((step, i) =>
- done.includes(career + "-" + (start + i))
-).length;
 
-const percentage = steps.length
- ? Math.round(completed / steps.length * 100)
- : 0;
+  const steps = roadmap.slice(start,end);
+
+  const completed = steps.filter((step,i)=>
+   done.includes(career + "-" + (start+i))
+  ).length;
+
+  const percentage = steps.length
+   ? Math.round(completed / steps.length * 100)
+   : 0;
 
   return `
    <div class="card">
-<h3>${level.icon} ${level.name}</h3>
-<p>⏳ Duration: ${level.duration}</p>
-<p>🎯 Focus: Learn, practise and complete the activities in this level.</p>
+    <h3>${level.icon} ${level.name}</h3>
 
-<div class="result">
- <strong>💡 Practical Challenge</strong>
- <p>${level.name === "Beginner Level"
- ? "Complete basic exercises related to your career skills."
- : level.name === "Intermediate Level"
- ? "Build a small application using your learned skills."
- : level.name === "Advanced Level"
- ? "Develop an advanced application using multiple technologies."
- : "Build and publish a complete real-world portfolio project."}
- </p>
-</div>
-<p>✅ Progress: ${completed}/${steps.length} steps (${percentage}%)</p>
+    <p>${level.desc}</p>
+    <p>⏳ Duration: ${level.duration}</p>
 
-<div class="progress">
- <span style="width:${percentage}%"></span>
-</div>
-    ${steps.map((step, i) => {
-     const stepIndex = start + i;
-     const checked = done.includes(career + "-" + stepIndex);
+    <div class="result">
+     <strong>💡 Practical Challenge</strong>
+     <p>${safeText(level.name)}:
+     Complete practical exercises and build projects
+     related to ${safeText(career)}.</p>
+    </div>
+
+    <p>✅ Progress: ${completed}/${steps.length} steps (${percentage}%)</p>
+
+    <div class="progress">
+     <span style="width:${percentage}%"></span>
+    </div>
+
+    ${steps.map((step,i)=>{
+     const stepIndex = start+i;
+     const checked = done.includes(career+"-"+stepIndex);
 
      return `
       <div class="item">
        <label class="checkline">
         <input type="checkbox"
-         ${checked ? "checked" : ""}
+         ${checked?"checked":""}
          onchange="toggleStep(${stepIndex},this.checked)">
         <strong>${safeText(step)}</strong>
        </label>
-       <p>${checked ? "✅ Completed" : "📌 Pending"}</p>
+
+       <p>${checked?"✅ Completed":"📌 Pending"}</p>
       </div>
      `;
     }).join("")}
+
    </div>
   `;
  }).join("");
